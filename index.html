@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Isaify - Web Player</title>
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Left -->
+        <aside class="sidebar">
+            <!-- Brand Logo -->
+            <div class="logo">
+                <svg viewBox="0 0 24 24" class="logo-icon">
+                    <path fill="currentColor" d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424c-.18.295-.565.387-.86.207-2.377-1.454-5.37-1.783-8.893-.982-.336.076-.67-.135-.746-.47-.077-.337.135-.67.47-.747 3.856-.88 7.15-.506 9.822 1.13.295.18.387.563.207.862zm1.225-2.72c-.227.367-.707.487-1.074.26-2.72-1.672-6.87-2.157-10.075-1.182-.413.125-.847-.107-.972-.52-.125-.413.107-.847.52-.972 3.666-1.112 8.243-.57 11.34 1.333.367.228.49.707.26 1.08zm.105-2.836C14.477 8.73 8.796 8.54 5.485 9.545c-.507.153-1.04-.137-1.193-.645-.154-.507.137-1.04.645-1.193 3.805-1.155 10.08-.934 14.07 1.435.457.272.607.863.335 1.32-.27.458-.862.608-1.32.336z"/>
+                </svg>
+                <span class="logo-text">Isaify</span>
+            </div>
+
+            <!-- Sidebar Navigation -->
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" id="nav-home">
+                    <svg viewBox="0 0 24 24" class="nav-icon">
+                        <path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                    </svg>
+                    <span>Home</span>
+                </a>
+                <a href="#" class="nav-item" id="nav-search">
+                    <svg viewBox="0 0 24 24" class="nav-icon">
+                        <path fill="currentColor" d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                    </svg>
+                    <span>Search</span>
+                </a>
+                <a href="#" class="nav-item" id="nav-library">
+                    <svg viewBox="0 0 24 24" class="nav-icon">
+                        <path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                    </svg>
+                    <span>Your Library</span>
+                </a>
+            </nav>
+
+            <hr class="sidebar-divider">
+
+            <!-- Playlists Section -->
+            <div class="sidebar-playlists">
+                <div class="playlists-header">
+                    <span>PLAYLISTS</span>
+                    <button class="create-playlist-btn" id="btn-create-playlist-sidebar" title="Create Playlist">
+                        <svg viewBox="0 0 24 24" class="action-icon">
+                            <path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                        </svg>
+                    </button>
+                </div>
+                
+                <!-- Permanent Liked Playlist Row -->
+                <a href="#" class="playlist-link liked-songs-shortcut" id="link-liked-songs">
+                    <div class="liked-heart-square">
+                        <svg viewBox="0 0 24 24" class="heart-icon-small">
+                            <path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </div>
+                    <span>Liked Songs</span>
+                </a>
+
+                <!-- Dynamic Playlists List -->
+                <div class="playlist-list-container" id="sidebar-playlists-list">
+                    <!-- Loaded dynamically via JavaScript -->
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Panel Content -->
+        <main class="main-content">
+            <!-- Header Top Bar -->
+            <header class="main-header">
+                <div class="header-left">
+                    <button class="nav-arrow" id="btn-history-back" title="Go Back">
+                        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+                    </button>
+                    <button class="nav-arrow" id="btn-history-forward" title="Go Forward">
+                        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+                    </button>
+                    <!-- Header Search Bar (Initially Hidden, shown when search view is active) -->
+                    <div class="search-bar-container" id="search-input-container" style="display: none;">
+                        <svg viewBox="0 0 24 24" class="search-bar-icon">
+                            <path fill="currentColor" d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                        </svg>
+                        <input type="text" id="search-input" placeholder="What do you want to listen to?" autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="header-right">
+                    <button class="upgrade-btn">Premium</button>
+                    <div class="user-profile" id="user-profile-menu">
+                        <div class="user-avatar">R</div>
+                        <span class="user-name">Rohit</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Inner Views (Only one active at a time) -->
+            <div class="view-viewport" id="view-viewport">
+                
+                <!-- 1. HOME VIEW -->
+                <section class="content-view active" id="home-view">
+                    <div class="greeting-banner">
+                        <h1 id="greeting-text">Good Evening</h1>
+                    </div>
+
+                    <!-- Spotify-style 6-Grid Quick Access -->
+                    <div class="quick-grid" id="quick-access-grid">
+                        <!-- Loaded dynamically -->
+                    </div>
+
+                    <!-- Horizontal Category Rail 1 -->
+                    <div class="rail-section">
+                        <div class="rail-header">
+                            <h2>Indie Pop Sensations</h2>
+                            <span class="see-all">See All</span>
+                        </div>
+                        <div class="card-rail" id="indie-pop-rail">
+                            <!-- Cards loaded dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Horizontal Category Rail 2 -->
+                    <div class="rail-section">
+                        <div class="rail-header">
+                            <h2>Tamil Blockbuster Beats</h2>
+                            <span class="see-all">See All</span>
+                        </div>
+                        <div class="card-rail" id="tamil-blockbusters-rail">
+                            <!-- Cards loaded dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Horizontal Category Rail 3 -->
+                    <div class="rail-section">
+                        <div class="rail-header">
+                            <h2>International Pop Hits</h2>
+                            <span class="see-all">See All</span>
+                        </div>
+                        <div class="card-rail" id="international-pop-rail">
+                            <!-- Cards loaded dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Detailed Full List (Tracklist style) -->
+                    <div class="all-songs-table-section">
+                        <h2>All Available Tracks</h2>
+                        <div class="tracklist-container">
+                            <table class="track-table">
+                                <thead>
+                                    <tr>
+                                        <th class="col-num">#</th>
+                                        <th class="col-title">Title</th>
+                                        <th class="col-album">Album</th>
+                                        <th class="col-like"></th>
+                                        <th class="col-duration">Duration</th>
+                                        <th class="col-actions"></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="all-tracks-tbody">
+                                    <!-- Tracks rows added dynamically via Javascript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. SEARCH VIEW -->
+                <section class="content-view" id="search-view" style="display: none;">
+                    <h2>Browse All Categories</h2>
+                    <div class="category-grid" id="genre-grid-container">
+                        <!-- Genre grid loaded dynamically -->
+                    </div>
+                    
+                    <!-- Search Results Section (Shown only if query entered) -->
+                    <div class="search-results-section" id="search-results-container" style="display: none;">
+                        <h2>Search Results</h2>
+                        <div class="tracklist-container">
+                            <table class="track-table">
+                                <thead>
+                                    <tr>
+                                        <th class="col-num">#</th>
+                                        <th class="col-title">Title</th>
+                                        <th class="col-album">Album</th>
+                                        <th class="col-like"></th>
+                                        <th class="col-duration">Duration</th>
+                                        <th class="col-actions"></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="search-results-tbody">
+                                    <!-- Dynamic rows -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. PLAYLIST / LIKED DETAIL VIEW -->
+                <section class="content-view" id="playlist-view" style="display: none;">
+                    <!-- Playlist Hero Header -->
+                    <div class="playlist-header-hero" id="playlist-hero">
+                        <div class="playlist-cover-big" id="playlist-cover-big">
+                            <!-- Dynamic gradient or cover image -->
+                            <svg viewBox="0 0 24 24" class="playlist-icon-large"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                        </div>
+                        <div class="playlist-meta-info">
+                            <span class="playlist-type">PLAYLIST</span>
+                            <h1 id="playlist-detail-title">Liked Songs</h1>
+                            <p id="playlist-detail-desc">Your personal catalog of favorited songs.</p>
+                            <div class="playlist-stats">
+                                <span class="playlist-creator">Rohit</span>
+                                <span class="bullet">•</span>
+                                <span id="playlist-song-count">0 songs</span>
+                                <span class="bullet">•</span>
+                                <span id="playlist-total-duration">0 min</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Playlist Controls Bar -->
+                    <div class="playlist-actions-row">
+                        <button class="playlist-play-btn" id="btn-playlist-play" title="Play Playlist">
+                            <svg viewBox="0 0 24 24" class="play-svg"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+                            <svg viewBox="0 0 24 24" class="pause-svg" style="display:none;"><path fill="currentColor" d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                        </button>
+                        <button class="secondary-action-btn" id="btn-playlist-delete" title="Delete Playlist" style="display: none;">
+                            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                        </button>
+                    </div>
+
+                    <!-- Playlist Tracks list -->
+                    <div class="tracklist-container">
+                        <table class="track-table">
+                            <thead>
+                                <tr>
+                                    <th class="col-num">#</th>
+                                    <th class="col-title">Title</th>
+                                    <th class="col-album">Album</th>
+                                    <th class="col-like"></th>
+                                    <th class="col-duration">Duration</th>
+                                    <th class="col-actions"></th>
+                                </tr>
+                            </thead>
+                            <tbody id="playlist-tracks-tbody">
+                                <!-- Loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 4. QUEUE VIEW -->
+                <section class="content-view" id="queue-view" style="display: none;">
+                    <div class="queue-header-section" style="margin-top: 16px; margin-bottom: 24px;">
+                        <h1 style="font-size: 32px; font-weight: 800; letter-spacing: -0.8px;">Play Queue</h1>
+                    </div>
+                    
+                    <div class="queue-sub-section">
+                        <h2 style="font-size: 20px; font-weight: 700; color: var(--text-white); margin-bottom: 12px;">Now playing</h2>
+                        <div class="tracklist-container">
+                            <table class="track-table">
+                                <tbody id="queue-now-playing-tbody">
+                                    <!-- Loaded dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="queue-sub-section" style="margin-top: 32px;">
+                        <div class="queue-section-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                            <h2 style="font-size: 20px; font-weight: 700; color: var(--text-white);">Next in queue</h2>
+                            <button class="secondary-action-btn" id="btn-clear-queue" title="Clear Queue" style="font-size: 13px; font-weight: 700; color: var(--text-light-gray); border: 1px solid var(--border-gray); border-radius: 500px; padding: 6px 16px; height: auto;">Clear Queue</button>
+                        </div>
+                        <div class="tracklist-container">
+                            <table class="track-table">
+                                <thead>
+                                    <tr>
+                                        <th class="col-num">#</th>
+                                        <th class="col-title">Title</th>
+                                        <th class="col-album">Album</th>
+                                        <th class="col-like"></th>
+                                        <th class="col-duration">Duration</th>
+                                        <th class="col-actions"></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="queue-next-tbody">
+                                    <!-- Loaded dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Sticky Bottom Player Control Bar -->
+    <footer class="player-bar">
+        <!-- Currently Playing Song Area (Left) -->
+        <div class="player-left">
+            <div class="track-info">
+                <div class="track-cover" id="current-track-cover">
+                    <!-- Dynamic cover -->
+                </div>
+                <div class="track-text">
+                    <div class="track-title-wrapper">
+                        <span class="track-title" id="current-track-title">Select a track</span>
+                    </div>
+                    <span class="track-artist" id="current-track-artist">to start listening</span>
+                </div>
+                <button class="like-btn" id="btn-player-like" title="Add to Liked Songs">
+                    <svg viewBox="0 0 24 24" class="heart-unliked"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    <svg viewBox="0 0 24 24" class="heart-liked" style="display:none;"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Playback Controls (Center) -->
+        <div class="player-center">
+            <div class="player-controls">
+                <!-- Shuffle -->
+                <button class="control-btn" id="btn-shuffle" title="Shuffle (Ctrl + S)">
+                    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.45 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></svg>
+                </button>
+                <!-- Prev -->
+                <button class="control-btn" id="btn-prev" title="Previous">
+                    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+                </button>
+                <!-- Play/Pause Circle -->
+                <button class="play-btn-circle" id="btn-play-pause" title="Play/Pause (Space)">
+                    <svg viewBox="0 0 24 24" class="play-svg"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+                    <svg viewBox="0 0 24 24" class="pause-svg" style="display:none;"><path fill="currentColor" d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                </button>
+                <!-- Next -->
+                <button class="control-btn" id="btn-next" title="Next">
+                    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+                </button>
+                <!-- Repeat -->
+                <button class="control-btn" id="btn-repeat" title="Repeat (Ctrl + R)">
+                    <svg viewBox="0 0 24 24" class="repeat-icon"><path fill="currentColor" d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>
+                    <span class="repeat-badge-one" style="display: none;">1</span>
+                </button>
+            </div>
+
+            <!-- Progress Bar / Range slider -->
+            <div class="progress-bar-container">
+                <span class="time-label" id="current-time">0:00</span>
+                <div class="slider-wrapper" id="progress-slider-wrapper">
+                    <input type="range" id="progress-range" min="0" max="100" value="0">
+                    <div class="slider-fill" id="progress-range-fill"></div>
+                </div>
+                <span class="time-label" id="total-time">0:00</span>
+            </div>
+        </div>
+
+        <!-- Volume and Layout controls (Right) -->
+        <div class="player-right">
+            <!-- Audio visualizer tiny display -->
+            <button class="control-btn utility-btn" id="btn-toggle-visualizer" title="Toggle Floating Visualizer">
+                <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+            </button>
+            <!-- Current queue list button -->
+            <button class="control-btn utility-btn" id="btn-toggle-queue" title="View Queue">
+                <svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 15h12v-2H3v2zm0 4h12v-2H3v2zm0-8h18V9H3v2zm4-6v2h14V5H7z"/></svg>
+            </button>
+            <!-- Speaker volume controls -->
+            <div class="volume-control-box">
+                <button class="control-btn" id="btn-volume-mute" title="Mute/Unmute">
+                    <!-- Volume High -->
+                    <svg viewBox="0 0 24 24" class="vol-high"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                    <!-- Volume Off / Mute -->
+                    <svg viewBox="0 0 24 24" class="vol-mute" style="display:none;"><path fill="currentColor" d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.21.05-.42.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+                </button>
+                <div class="slider-wrapper" id="volume-slider-wrapper">
+                    <input type="range" id="volume-range" min="0" max="100" value="80">
+                    <div class="slider-fill" id="volume-range-fill"></div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 4. FLOATING CONTEXT MENU FOR SONGS (Add to Playlist / Like) -->
+    <div class="context-menu" id="song-context-menu">
+        <div class="menu-item" id="context-add-to-queue">
+            <svg viewBox="0 0 24 24" class="icon-menu"><path fill="currentColor" d="M15 15H3v2h12v-2zm0-8H3v2h12V7zM3 13h18v-2H3v2zm4-8v2h14V5H7z"/></svg>
+            <span>Add to Queue</span>
+        </div>
+        <div class="menu-item" id="context-like-toggle">
+            <svg viewBox="0 0 24 24" class="icon-menu"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <span id="context-like-text">Like Song</span>
+        </div>
+        <div class="menu-item has-submenu" id="context-add-to-playlist">
+            <svg viewBox="0 0 24 24" class="icon-menu"><path fill="currentColor" d="M14 10H2v2h12v-2zm0-4H2v2h12V6zm4 8v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM2 18h8v-2H2v2z"/></svg>
+            <span>Add to Playlist</span>
+            <svg viewBox="0 0 24 24" class="icon-arrow-sub"><path fill="currentColor" d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+            
+            <!-- Submenu displaying playlists -->
+            <div class="submenu-panel" id="playlist-submenu-list">
+                <!-- Playlists dynamically populated -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. PLAYLIST CREATION MODAL -->
+    <div class="modal-overlay" id="create-playlist-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>Create Playlist</h2>
+                <button class="modal-close-btn" id="btn-close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <label for="playlist-name-input">Playlist Name</label>
+                <input type="text" id="playlist-name-input" placeholder="My Awesome Playlist" autocomplete="off">
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="btn-cancel-modal">Cancel</button>
+                <button class="btn-primary" id="btn-save-playlist">Create</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. FLOATING VISUALIZER / SCREEN SAVER PANEL -->
+    <div class="visualizer-overlay" id="visualizer-screen">
+        <button class="close-visualizer-btn" id="btn-close-visualizer">&times;</button>
+        <div class="visualizer-glow-bg" id="visualizer-glow"></div>
+        <div class="visualizer-content">
+            <div class="visualizer-cover-art" id="visualizer-track-cover"></div>
+            <h1 id="visualizer-track-title">Song Title</h1>
+            <h3 id="visualizer-track-artist">Artist Name</h3>
+            
+            <!-- Bars display -->
+            <div class="visualizer-bars-container" id="visualizer-bars">
+                <!-- Generated dynamically via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Element -->
+    <audio id="audio-player-element" preload="auto"></audio>
+
+    <!-- Project JavaScript files -->
+    <script src="songs.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
